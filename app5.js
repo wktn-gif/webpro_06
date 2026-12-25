@@ -139,6 +139,19 @@ app.get("/anime/delete/:number", (req, res) => {
   res.redirect('/anime' );
 });
 
+// Create
+app.post("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = anime.length + 1;
+  const title = req.body.title;
+  const genre = req.body.genre;
+  const status = req.body.status;
+  const point = req.body.point;
+  anime.push( { id: id, title: title, genre: genre, status: status, point: point} );
+  console.log( anime );
+  res.render('anime', {data: anime} );
+});
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
