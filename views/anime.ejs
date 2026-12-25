@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>私の好きなアニメ</title>
+</head>
+<body>
+  <h2>好きなアニメの一覧</h2>
+  <table>
+    <tr><th>ID</th><th>タイトル</th><th>ジャンル</th><th>視聴状況</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/anime/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.genre %></td>
+        <td><%= row.status %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/anime/create">追加</a>
+</body>
+</html>

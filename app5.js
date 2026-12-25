@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -38,6 +39,16 @@ let station2 = [
   { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
+let anime = [
+  { id:1, title:"正反対な君と僕", genre:"ラブコメ・学園", status:"見た", point:"友達に勧められたが，面白かった．性格が違う2人が仲良くなって過ごしていく様子がいい",},
+  { id:2, title:"葬送のフリーレン", genre:"ファンタジー", status:"途中まで", point:"戦うシーンがかっこいい",},
+  { id:3, title:"薬屋のひとりごと", genre:"ミステリー", status:"途中まで", point:"猫猫が考察してる部分が好き",},
+  { id:4, title:"呪術廻戦", genre:"バトル・アクション", status:"途中まで", point:"おもろい",},
+  { id:5, title:"進撃の巨人", genre:"ダークファンタジー", status:"ほとんど見た", point:"少しグロいけど面白い",},
+  { id:6, title:"鋼の錬金術師", genre:"ファンタジー・アクション", status:"少し見た", point:"あんま覚えてないけど，錬金術がかっこよかった",},
+  { id:7, title:"SAKAMOTO DAYS", genre:"アクション・コメディ", status:"少し見た", point:"見始めたばかり",},
+]
 
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
@@ -98,6 +109,36 @@ app.post("/keiyo2/update/:number", (req, res) => {
   console.log( station2 );
   res.redirect('/keiyo2' );
 });
+
+//アニメ
+// 一覧
+app.get("/anime", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('anime', {data: anime} );
+});
+
+// Create
+app.get("/anime/create", (req, res) => {
+  res.redirect('/public/anime_new.html');
+});
+
+// Read
+app.get("/anime/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = anime[ number ];
+  res.render('anime_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/anime/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  anime.splice( req.params.number, 1 );
+  res.redirect('/anime' );
+});
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
