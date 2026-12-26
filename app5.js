@@ -44,10 +44,20 @@ let anime = [
   { id:1, title:"正反対な君と僕", genre:"ラブコメ・学園", status:"見た", point:"友達に勧められたが，面白かった．性格が違う2人が仲良くなって過ごしていく様子がいい",},
   { id:2, title:"葬送のフリーレン", genre:"ファンタジー", status:"途中まで", point:"戦うシーンがかっこいい",},
   { id:3, title:"薬屋のひとりごと", genre:"ミステリー", status:"途中まで", point:"猫猫が考察してる部分が好き",},
-  { id:4, title:"呪術廻戦", genre:"バトル・アクション", status:"途中まで", point:"おもろい",},
+  { id:4, title:"呪術廻戦", genre:"バトル・アクション", status:"途中まで", point:"おもしろい",},
   { id:5, title:"進撃の巨人", genre:"ダークファンタジー", status:"ほとんど見た", point:"少しグロいけど面白い",},
   { id:6, title:"鋼の錬金術師", genre:"ファンタジー・アクション", status:"少し見た", point:"あんま覚えてないけど，錬金術がかっこよかった",},
   { id:7, title:"SAKAMOTO DAYS", genre:"アクション・コメディ", status:"少し見た", point:"見始めたばかり",},
+]
+
+let omiyage = [
+  { id:1, name:"干し芋", prefecture:"茨城", category:"甘くない食べ物", point:"毎日食べても飽きないほどに個人的にはとてもおすすめ"},
+  { id:2, name:"551蓬莱の豚まん", prefecture:"大阪", category:"甘くない食べ物", point:"小さい頃から食べているがずっと美味しい"},
+  { id:3, name:"かげろう", prefecture:"和歌山", category:"お菓子", point:"優しい甘さでふわふわした食感でとても好み"},
+  { id:4, name:"うなぎパイ", prefecture:"静岡", category:"お菓子", point:"サクサクしたパイで工場見学も楽しかった"},
+  { id:5, name:"桔梗信玄餅", prefecture:"山梨", category:"お菓子", point:"きなこ餅が好きな人はみんな好きだと思う"},
+  { id:6, name:"生八ツ橋", prefecture:"京都", category:"お菓子", point:"個人的にはチョコ味がおすすめ"},
+  { id:7, name:"萩の月", prefecture:"宮城", category:"お菓子", point:"仙台に行ったことはないが，食べたことがあるほどに有名"},
 ]
 
 app.get("/keiyo2", (req, res) => {
@@ -170,6 +180,68 @@ app.post("/anime/update/:number", (req, res) => {
   anime[req.params.number].point = req.body.point;
   console.log( anime );
   res.redirect('/anime' );
+});
+
+//お土産
+// 一覧
+app.get("/omiyage", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('omiyage', {data: omiyage} );
+});
+
+// Create
+app.get("/omiyage/create", (req, res) => {
+  res.redirect('/public/omiyage_new.html');
+});
+
+// Read
+app.get("/omiyage/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = omiyage[ number ];
+  res.render('omiyage_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/omiyage/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  omiyage.splice( req.params.number, 1 );
+  res.redirect('/omiyage' );
+});
+
+// Create
+app.post("/omiyage", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = omiyage.length + 1;
+  const name = req.body.name;
+  const prefecture = req.body.prefecture;
+  const category = req.body.category;
+  const point = req.body.point;
+  omiyage.push( { id: id, name: name, prefecture: prefecture, category: category , point: point} );
+  console.log( omiyage );
+  res.render('omiyage', {data: omiyage} );
+});
+
+// Edit
+app.get("/omiyage/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = omiyage[ number ];
+  res.render('omiyage_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/omiyage/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  omiyage[req.params.number].name = req.body.name;
+  omiyage[req.params.number].prefecture = req.body.prefecture;
+  omiyage[req.params.number].category = req.body.category;
+  omiyage[req.params.number].point = req.body.point;
+  console.log( omiyage );
+  res.redirect('/omiyage' );
 });
 
 app.get("/hello1", (req, res) => {
