@@ -152,6 +152,25 @@ app.post("/anime", (req, res) => {
   res.render('anime', {data: anime} );
 });
 
+// Edit
+app.get("/anime/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = anime[ number ];
+  res.render('anime_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/anime/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  anime[req.params.number].title = req.body.title;
+  anime[req.params.number].genre = req.body.genre;
+  anime[req.params.number].status = req.body.status;
+  anime[req.params.number].point = req.body.point;
+  console.log( anime );
+  res.redirect('/anime' );
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
