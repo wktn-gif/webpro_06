@@ -51,8 +51,8 @@ let anime = [
 ]
 
 let omiyage = [
-  { id:1, name:"干し芋", prefecture:"茨城", category:"甘くない食べ物", point:"毎日食べても飽きないほどに個人的にはとてもおすすめ"},
-  { id:2, name:"551蓬莱の豚まん", prefecture:"大阪", category:"甘くない食べ物", point:"小さい頃から食べているがずっと美味しい"},
+  { id:1, name:"干し芋", prefecture:"茨城", category:"お菓子ではない", point:"毎日食べても飽きないほどに個人的にはとてもおすすめ"},
+  { id:2, name:"551蓬莱の豚まん", prefecture:"大阪", category:"お菓子ではない", point:"小さい頃から食べているがずっと美味しい"},
   { id:3, name:"かげろう", prefecture:"和歌山", category:"お菓子", point:"優しい甘さでふわふわした食感でとても好み"},
   { id:4, name:"うなぎパイ", prefecture:"静岡", category:"お菓子", point:"サクサクしたパイで工場見学も楽しかった"},
   { id:5, name:"桔梗信玄餅", prefecture:"山梨", category:"お菓子", point:"きなこ餅が好きな人はみんな好きだと思う"},
@@ -152,7 +152,13 @@ app.get("/anime/delete/:number", (req, res) => {
 // Create
 app.post("/anime", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const id = anime.length + 1;
+  let nowbigid = 0;
+  for(let row of anime ){
+    if(row.id>nowbigid){
+      nowbigid = row.id;
+    }
+  }
+  const id = nowbigid + 1;
   const title = req.body.title;
   const genre = req.body.genre;
   const status = req.body.status;
@@ -214,7 +220,13 @@ app.get("/omiyage/delete/:number", (req, res) => {
 // Create
 app.post("/omiyage", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const id = omiyage.length + 1;
+  let nowbigid = 0;
+  for(let row of omiyage ){
+    if(row.id>nowbigid){
+      nowbigid = row.id;
+    }
+  }
+  const id = nowbigid + 1;
   const name = req.body.name;
   const prefecture = req.body.prefecture;
   const category = req.body.category;

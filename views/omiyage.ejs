@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>私の好きなお土産</title>
+</head>
+<body>
+  <h2>好きなお土産の一覧</h2>
+  <table>
+    <tr><th>ID</th><th>名前</th><th>都道府県</th><th>種類</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/omiyage/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.prefecture %></td>
+        <td><%= row.category %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/omiyage/create">追加</a>
+</body>
+</html>
