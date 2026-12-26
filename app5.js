@@ -60,6 +60,16 @@ let omiyage = [
   { id:7, name:"萩の月", prefecture:"宮城", category:"お菓子", point:"仙台に行ったことはないが，食べたことがあるほどに有名"},
 ]
 
+let music = [
+  {id:1, title:"水平線", artist:"backnumber", genre:"J-POP・ロック", year:2020, point:"私がカラオケでよく歌う曲"},
+  {id:2, title:"アルジャーノン", artist:"ヨルシカ", genre:"J-POP", year:2023, point:"初めて聞いた時にとても感動したほどおすすめ"},
+  {id:3, title:"You!Joy!Parade!", artist:"M!LK", genre:"J-POP・アイドル", year:2026, point:"元気になれる曲！1年前期の期末頃にしょっちゅう聞いていた"},
+  {id:4, title:"DEAR MY LOVER", artist:"Hey!Say!JUMP", genre:"J-POP・アイドル", year:2023, point:"ドラマの主題歌になっていてアイドル全然知らなかったがこの曲だけ好きになった"},
+  {id:5, title:"セレナーデ", artist:"なとり", genre:"J-POP", year:2026, point:"推しの子の主題歌．かっこいいなって印象"},
+  {id:6, title:"君と生きて君と死にたい！", artist:"キタニタツヤ", genre:"J-POP", year:2026, point:"共感できる部分があって気に入った"},
+  {id:7, title:"family song", artist:"星野源", genre:"J-POP", year:2017, point:"サビのメロディーと歌詞がいいなと思う"},
+]
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
@@ -254,6 +264,76 @@ app.post("/omiyage/update/:number", (req, res) => {
   omiyage[req.params.number].point = req.body.point;
   console.log( omiyage );
   res.redirect('/omiyage' );
+});
+
+//音楽
+// 一覧
+app.get("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('music', {data: music} );
+});
+
+// Create
+app.get("/music/create", (req, res) => {
+  res.redirect('/public/music_new.html');
+});
+
+// Read
+app.get("/music/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = music[ number ];
+  res.render('music_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/music/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  music.splice( req.params.number, 1 );
+  res.redirect('/music' );
+});
+
+// Create
+app.post("/music", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  let nowbigid = 0;
+  for(let row of music ){
+    if(row.id>nowbigid){
+      nowbigid = row.id;
+    }
+  }
+  const id = nowbigid + 1;
+  const title = req.body.title;
+  const artist = req.body.artist;
+  const genre = req.body.genre;
+  const year = req.body.year;
+  const point = req.body.point;
+  music.push( { id: id, title: title, artist: artist, genre: genre , year: year ,point: point} );
+  console.log( music );
+  res.render('music', {data: music} );
+});
+
+// Edit
+app.get("/music/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = music[ number ];
+  res.render('music_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/music/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  music[req.params.number].title = req.body.title;
+  music[req.params.number].artist = req.body.artist;
+  music[req.params.number].genre = req.body.genre;
+  music[req.params.number].year = req.body.year;
+  music[req.params.number].point = req.body.point;
+  console.log( music );
+  res.redirect('/music' );
 });
 
 app.get("/hello1", (req, res) => {
